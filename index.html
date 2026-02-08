@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Forever 💖</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff6a88, #ff99ac);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    color: white;
+}
+
+.content {
+    width: 90%;
+    max-width: 400px;
+}
+
+h1 {
+    font-size: 1.9rem;
+    margin-bottom: 40px;
+}
+
+.buttons {
+    position: relative;
+    width: 100%;
+    height: 160px;
+}
+
+/* BUTTON BASE */
+.btn {
+    padding: 12px 28px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    position: absolute;
+    transition: 0.25s ease;
+}
+
+/* YES BUTTON */
+.yes {
+    background: white;
+    color: #ff4e8a;
+    left: 20%;
+    bottom: 20px;
+    min-width: 100px;
+}
+
+/* NO BUTTON (LOCKED SIZE) */
+.no {
+    background: #ff4e8a;
+    color: white;
+    right: 20%;
+    bottom: 20px;
+    width: 100px;
+    height: 45px;
+}
+
+/* RING */
+.ring {
+    font-size: 90px;
+    animation: popRing 1s ease-out forwards;
+}
+
+@keyframes popRing {
+    0% { transform: scale(0); }
+    60% { transform: scale(1.4); }
+    100% { transform: scale(1); }
+}
+
+/* HEART EXPLOSION */
+.heart {
+    position: fixed;
+    font-size: 22px;
+    animation: explode 1.2s ease-out forwards;
+}
+
+@keyframes explode {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: translate(var(--x), var(--y)) scale(1.6); opacity: 0; }
+}
+
+/* ROSE PETALS */
+.petal {
+    position: fixed;
+    top: -20px;
+    font-size: 20px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.love-message {
+    font-size: 1.2rem;
+    margin-top: 20px;
+    animation: fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="content" id="content">
+    <h1>Will You Be My Valentine, Aditi? 💕</h1>
+
+    <div class="buttons" id="buttonArea">
+        <button class="btn yes" id="yesBtn" onclick="accepted()">Yes ❤️</button>
+        <button class="btn no" id="noBtn">No 😜</button>
+    </div>
+</div>
+
+<script>
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const buttonArea = document.getElementById("buttonArea");
+
+let noCount = 0;
+const maxMoves = 15;
+
+function moveButton() {
+
+    if (noCount >= maxMoves) return;
+
+    noCount++;
+
+    // Move safely inside area
+    const maxX = buttonArea.clientWidth - noBtn.offsetWidth;
+    const maxY = buttonArea.clientHeight - noBtn.offsetHeight;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+
+    // Increase YES font size instead of scaling
+    let newSize = 16 + (noCount * 3);
+    yesBtn.style.fontSize = newSize + "px";
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+function accepted() {
+
+    document.getElementById("content").innerHTML = `
+        <h1>She Said YESSSS!!! 💍💖</h1>
+        <div class="ring">💍</div>
+        <div class="love-message">
+            I love you soo much Aditi ❤️<br>
+            You are my forever, my happiness,<br>
+            my peace, my everything 💕<br><br>
+            No matter what happens,<br>
+            it's always going to be you and me ✨💖
+        </div>
+    `;
+
+    heartExplosion();
+    startPetals();
+}
+
+function heartExplosion() {
+    for (let i = 0; i < 60; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+
+        const x = (Math.random() - 0.5) * 800 + "px";
+        const y = (Math.random() - 0.5) * 800 + "px";
+
+        heart.style.setProperty('--x', x);
+        heart.style.setProperty('--y', y);
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 1200);
+    }
+}
+
+function startPetals() {
+    setInterval(() => {
+        const petal = document.createElement("div");
+        petal.classList.add("petal");
+        petal.innerHTML = "🌹";
+
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+        document.body.appendChild(petal);
+
+        setTimeout(() => petal.remove(), 6000);
+    }, 300);
+}
+
+</script>
+
+</body>
+</html>
